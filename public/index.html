@@ -60,6 +60,10 @@
 .form-status[data-state='success']{color:#2E6752}.form-status[data-state='error']{color:#9A3F30}
 .form-trap{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0;pointer-events:none}
 .footer-link{text-decoration:underline;text-underline-offset:3px}
+.contact-links{max-width:680px;border-top:1px solid var(--line);font-style:normal}
+.contact-links a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:50px;padding:12px 0;border-bottom:1px solid var(--line);font:500 16px/1.5 'DM Sans',sans-serif;color:var(--espresso);text-decoration:none;overflow-wrap:anywhere}
+.contact-links .channel{flex:0 0 82px;font:500 10px/1.5 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#655D57}
+.contact-links a:focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
 .privacy{padding:22px 0 45px;font:400 11px/1.7 'DM Sans',sans-serif;color:#6F655E}
 .privacy summary{cursor:pointer;font:500 10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
 .privacy p{max-width:760px}
@@ -343,6 +347,10 @@
 
 <section class="contact" id="contact"><div class="contact-grid"><div>
 <p class="eyebrow">08 / Contact</p><h2>Let's build your next opportunity.</h2><p class="contact-detail">Share where your business is today and what you'd like to improve. Use the form to discuss a partnership or request help with a specific commercial task.</p>
+<address class="contact-links">
+  <a href="mailto:hello@pipelineer.net"><span class="channel">Email</span><span class="footer-link">hello@pipelineer.net</span></a>
+  <a href="https://www.instagram.com/pipelineerb2b/" target="_blank" rel="noopener noreferrer"><span class="channel">Instagram</span><span><span class="footer-link">@pipelineerb2b</span> <span aria-hidden="true">↗</span></span></a>
+</address>
 <p class="notice">Reply within 1 business day · Payment only after we agree the target profile</p></div>
 <div class="contact-form"><h3>Start a conversation.</h3><p class="form-subtitle">Share a little about your business and the support you're looking for. No private CRM exports or confidential business documents are needed at this stage.</p>
 <form id="contact-form" action="https://formspree.io/f/xbgookew" method="POST">
