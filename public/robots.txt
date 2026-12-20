@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pipelineer-site.onrender.com/sitemap.xml
