@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Market intelligence, signal-based B2B prospecting and commercial support. Understand your market, identify opportunities and build a pipeline that fits your business.">
 <meta name="robots" content="index,follow">
+<link rel="canonical" href="https://pipelineer-site.onrender.com/">
+<meta property="og:url" content="https://pipelineer-site.onrender.com/">
+<meta property="og:site_name" content="Pipelineer">
 <meta property="og:title" content="PIPELINEER — Market Intelligence &amp; B2B Business Development">
 <meta property="og:description" content="Market intelligence, researched B2B opportunities and tailored commercial support. Let’s discuss the right approach for your business.">
 <title>PIPELINEER — Market Intelligence & B2B Business Development</title>
@@ -186,13 +189,14 @@
 @media(max-width:940px){.lead-includes,.trust-strip{grid-template-columns:1fr}}
 @media(max-width:600px){.sample-lead{padding:26px 20px}.sample-lead dl{grid-template-columns:1fr}.sample-lead dt{border-bottom:0;padding-bottom:0}}
 
+@media(max-width:540px){.nav-links{flex-wrap:wrap;justify-content:flex-end}}
 </style>
 </head>
 <body>
 <div class="site">
 <nav class="nav" aria-label="Main navigation">
 <a class="brand" href="#top" aria-label="PIPELINEER home"><span class="monogram">P</span><span class="brand-name">PIPELINEER</span></a>
-<div class="nav-links"><a href="#experience">Expertise</a><a href="#solutions">Solutions</a><a href="#sample">Sample lead</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+<div class="nav-links"><a href="/market-intelligence.html">Market intelligence</a><a href="/b2b-prospecting.html">B2B prospecting</a><a href="#experience">About</a><a href="#contact">Contact</a></div>
 </nav>
 <main id="top">
 <section class="hero" aria-labelledby="hero-heading"><div class="hero-main"><div>
@@ -209,8 +213,8 @@
 <h2 id="solutions-heading">Find the right approach for your business.</h2>
 <p class="intro">Different businesses need different things. We start with a conversation about your offer, current clients and goals. From there, I can present the options that make sense for you.</p>
 <div class="cap-grid">
-<div class="cap"><h3>Market intelligence</h3><p>Explore who is buying comparable services, what motivates those purchases, how competitors position themselves and where there may be unmet needs. Separate evidence from hypotheses so we can decide what is worth testing.</p><p style="margin-top:14px"><a class="footer-link" href="#contact">Discuss market research</a></p></div>
-<div class="cap"><h3>Signal-based B2B prospecting</h3><p>Identify relevant companies and decision-makers by looking at fit, recent business developments and a concrete reason to start a conversation. Research across relevant channels and verify findings before recommending outreach.</p><p style="margin-top:14px"><a class="footer-link" href="#contact">Discuss prospecting</a></p></div>
+<div class="cap"><h3>Market intelligence</h3><p>Explore who buys comparable services, what motivates those purchases, how competitors position themselves and where there may be unmet needs. Separate documented demand, signals and hypotheses to decide what is worth testing.</p><p style="margin-top:14px"><a class="footer-link" href="/market-intelligence.html">Explore market intelligence</a></p></div>
+<div class="cap"><h3>Signal-based B2B prospecting</h3><p>Identify relevant companies, decision-makers, explicit buying requests and business signals. Research across relevant public sources, assess fit and feasibility, and verify findings before recommending outreach.</p><p style="margin-top:14px"><a class="footer-link" href="/b2b-prospecting.html">Explore B2B prospecting</a></p></div>
 <div class="cap"><h3>Commercial support</h3><p>Build or refine your outreach, follow-ups, CRM, pipeline visibility and commercial routines. Focus on the areas where your business needs extra capacity.</p><p style="margin-top:14px"><a class="footer-link" href="#contact">Discuss commercial support</a></p></div>
 <div class="cap"><h3>Ongoing business development</h3><p>Combine research and commercial operations in a tailored working relationship. Agree on scope, milestones, channels and the review process before starting.</p><p style="margin-top:14px"><a class="footer-link" href="#contact">Discuss a partnership</a></p></div>
 </div>
@@ -366,6 +370,11 @@
   const status = document.getElementById('form-status');
   const button = document.getElementById('send-button');
   if (!form || !status || !button) return;
+  const selectedService = new URLSearchParams(window.location.search).get('service');
+  const serviceSelect = document.getElementById('inquiry-service');
+  if (selectedService && serviceSelect && Array.from(serviceSelect.options).some(option => option.value === selectedService)) {
+    serviceSelect.value = selectedService;
+  }
   form.addEventListener('submit', async function(e){
     e.preventDefault();
     if (!form.reportValidity()) return;
