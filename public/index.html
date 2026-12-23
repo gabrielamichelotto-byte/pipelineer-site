@@ -399,7 +399,7 @@ document.addEventListener('submit',function(e){if(e.target&&/formsubmit/.test(e.
 </address>
 <p class="notice">Scope, deliverables and terms agreed before work begins.</p></div>
 <div class="contact-form"><h3>Start a conversation.</h3><p class="form-subtitle">Share a little about your business and the support you're looking for. No private CRM exports or confidential business documents are needed at this stage.</p>
-<form id="contact-form" action="https://formsubmit.co/ajax/hello@pipelineer.net" method="POST">
+<form id="contact-form" action="mailto:hello@pipelineer.net" method="POST">
 <input class="form-trap" type="text" name="_gotcha" autocomplete="off" tabindex="-1" aria-hidden="true">
 <input type="hidden" name="_subject" value="New PIPELINEER website inquiry">
 <div class="form-grid">
@@ -432,52 +432,16 @@ document.addEventListener('submit',function(e){if(e.target&&/formsubmit/.test(e.
   form.addEventListener('submit', async function(e){
     e.preventDefault();
     if (!form.reportValidity()) return;
-    const endpoint = form.getAttribute('action') || '';
-    if (!/^https:\/\/formsubmit\.co\/ajax\/[^\s/]+@[^\s/]+$/.test(endpoint)) {
-      status.textContent = 'This contact form is not yet connected. Please check back soon.';
-      status.dataset.state = 'error';
-      return;
-    }
     if (form.elements['_gotcha'].value.trim()) return;
-    button.disabled = true;
-    button.textContent = 'Sending…';
-    status.textContent = '';
-    status.dataset.state = '';
-    try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 15000);
-      let response;
-      try {
-        response = await fetch(endpoint, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: {'Accept': 'application/json'},
-          signal: ctrl.signal
-        });
-      } catch (_) {
-        throw new Error('Your message could not be sent right now. Please email hello@pipelineer.net.');
-      } finally { clearTimeout(timer); }
-      if (!response.ok) {
-        let errorText = 'Your message could not be sent. Please try again.';
-        try {
-          const details = await response.json();
-          if (details.errors && details.errors.length) errorText = details.errors.map(x => x.message).join(' ');
-        } catch (_) {}
-        throw new Error(errorText);
-      }
-      let result = {};
-      try { result = await response.json(); } catch (_) {}
-      if (String(result.success) !== 'true') throw new Error('Your message could not be sent right now. Please email hello@pipelineer.net.');
-      form.reset();
-      status.textContent = 'Thank you. Your inquiry has been sent successfully.';
-      status.dataset.state = 'success';
-    } catch (error) {
-      status.textContent = error.message || 'Your message could not be sent. Please try again.';
-      status.dataset.state = 'error';
-    } finally {
-      button.disabled = false;
-      button.innerHTML = 'Send inquiry <span aria-hidden="true">↗</span>';
-    }
+    const v = n => (form.elements[n] && form.elements[n].value || '').trim();
+    const subject = 'Pipelineer inquiry: ' + (v('service') || 'General') + (v('company') ? ' (' + v('company') + ')' : '');
+    const body = 'Name: ' + v('name') + '\nEmail: ' + v('email') + '\nCompany: ' + v('company') +
+      '\nType of support: ' + v('service') + '\n\n' + v('message');
+    try { fbq('track', 'Lead'); } catch (_) {}
+    try { gtag('event', 'generate_lead'); } catch (_) {}
+    window.location.href = 'mailto:hello@pipelineer.net?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    status.textContent = 'Your email app should open with your message ready. Just press send. If it does not open, email us at hello@pipelineer.net.';
+    status.dataset.state = 'success';
   });
 })();
 </script>
