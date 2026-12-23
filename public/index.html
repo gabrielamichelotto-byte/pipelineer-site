@@ -225,7 +225,7 @@ src="https://www.facebook.com/tr?id=1728208615498787&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 <script>
-document.addEventListener('submit',function(e){if(e.target&&/formspree/.test(e.target.action||'')){try{fbq('track','Lead');}catch(x){}try{gtag('event','generate_lead');}catch(x){}}},true);
+document.addEventListener('submit',function(e){if(e.target&&/formsubmit/.test(e.target.action||'')){try{fbq('track','Lead');}catch(x){}try{gtag('event','generate_lead');}catch(x){}}},true);
 </script>
 </head>
 <body>
@@ -399,14 +399,14 @@ document.addEventListener('submit',function(e){if(e.target&&/formspree/.test(e.t
 </address>
 <p class="notice">Scope, deliverables and terms agreed before work begins.</p></div>
 <div class="contact-form"><h3>Start a conversation.</h3><p class="form-subtitle">Share a little about your business and the support you're looking for. No private CRM exports or confidential business documents are needed at this stage.</p>
-<form id="contact-form" action="https://formspree.io/f/xbgookew" method="POST">
+<form id="contact-form" action="https://formsubmit.co/ajax/hello@pipelineer.net" method="POST">
 <input class="form-trap" type="text" name="_gotcha" autocomplete="off" tabindex="-1" aria-hidden="true">
 <input type="hidden" name="_subject" value="New PIPELINEER website inquiry">
 <div class="form-grid">
 <div class="form-field"><label for="inquiry-name">Name *</label><input type="text" id="inquiry-name" name="name" placeholder="Your name" autocomplete="name" required maxlength="120"></div>
 <div class="form-field"><label for="inquiry-email">Email *</label><input type="email" id="inquiry-email" name="email" placeholder="you@company.com" autocomplete="email" required maxlength="200"></div>
 <div class="form-field"><label for="inquiry-company">Company / Website</label><input type="text" id="inquiry-company" name="company" placeholder="Company name or URL" maxlength="200"></div>
-<div class="form-field"><label for="inquiry-service">What do you need? *</label><select id="inquiry-service" name="service" required><option value="" selected disabled>Select a type of support</option><option>Market Intelligence &amp; Buyer Research</option><option>Commercial Strategy</option><option>Business Development Partnership</option><option>Hourly Commercial Support</option><option>Qualified B2B Lead Research</option><option>Prospecting & Follow-up</option><option>CRM & Pipeline Organization</option><option>Other / Not sure yet</option></select></div>
+<div class="form-field"><label for="inquiry-service">What do you need? *</label><select id="inquiry-service" name="service" required><option value="" selected disabled>Select a type of support</option><option>5-day pilot</option><option>Market Intelligence &amp; Buyer Research</option><option>Commercial Strategy</option><option>Business Development Partnership</option><option>Hourly Commercial Support</option><option>Qualified B2B Lead Research</option><option>Prospecting & Follow-up</option><option>CRM & Pipeline Organization</option><option>Other / Not sure yet</option></select></div>
 <div class="form-field full"><label for="inquiry-message">Tell us about your project *</label><textarea id="inquiry-message" name="message" placeholder="What do you offer? What would you like to improve or understand about your market?" required maxlength="3000"></textarea></div>
 </div>
 <label class="form-checkbox"><input type="checkbox" name="contact_consent" value="I agree" required><span>I agree to be contacted about this inquiry. My details will be used only to respond to my message.</span></label>
@@ -433,7 +433,7 @@ document.addEventListener('submit',function(e){if(e.target&&/formspree/.test(e.t
     e.preventDefault();
     if (!form.reportValidity()) return;
     const endpoint = form.getAttribute('action') || '';
-    if (!/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint)) {
+    if (!/^https:\/\/formsubmit\.co\/ajax\/[^\s/]+@[^\s/]+$/.test(endpoint)) {
       status.textContent = 'This contact form is not yet connected. Please check back soon.';
       status.dataset.state = 'error';
       return;
@@ -457,6 +457,9 @@ document.addEventListener('submit',function(e){if(e.target&&/formspree/.test(e.t
         } catch (_) {}
         throw new Error(errorText);
       }
+      let result = {};
+      try { result = await response.json(); } catch (_) {}
+      if (String(result.success) !== 'true') throw new Error('Your message could not be sent right now. Please email hello@pipelineer.net.');
       form.reset();
       status.textContent = 'Thank you. Your inquiry has been sent successfully.';
       status.dataset.state = 'success';
