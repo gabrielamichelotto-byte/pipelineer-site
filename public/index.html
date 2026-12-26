@@ -319,6 +319,15 @@ document.addEventListener('submit',function(e){if(e.target&&/formsubmit/.test(e.
   <a href="https://ig.me/m/pipelineerb2b" target="_blank" rel="noopener noreferrer"><span class="channel">Instagram DM</span><span><span class="footer-link">@pipelineerb2b</span> <span aria-hidden="true">↗</span></span></a><a href="https://www.pinterest.com/pipelineerb2b/" target="_blank" rel="noopener noreferrer"><span class="channel">Pinterest</span><span><span class="footer-link">@pipelineerb2b</span> <span aria-hidden="true">↗</span></span></a><a href="https://m.me/61597336852845" target="_blank" rel="noopener noreferrer"><span class="channel">Messenger</span><span><span class="footer-link">Pipelineer</span> <span aria-hidden="true">↗</span></span></a>
 </address>
 <p class="notice">Scope, deliverables and terms agreed before work begins.</p></div>
+<div class="contact-form" id="founder"><h3>Talk directly to our founder.</h3><p class="form-subtitle">Leave your name and email. Our founder will reach out to you personally by email.</p>
+<form id="founder-form">
+<div class="form-grid">
+<div class="form-field"><label for="founder-name">Name *</label><input type="text" id="founder-name" name="name" placeholder="Your name" autocomplete="name" required maxlength="120"></div>
+<div class="form-field"><label for="founder-email">Email *</label><input type="email" id="founder-email" name="email" placeholder="you@company.com" autocomplete="email" required maxlength="200"></div>
+</div>
+<button class="form-submit" id="founder-button" type="submit">Talk to our founder <span aria-hidden="true">↗</span></button>
+<p class="form-status" id="founder-status" aria-live="polite" role="status"></p>
+</form></div>
 <div class="contact-form"><h3>Start by email.</h3><p class="form-subtitle">Share a little about your business and the support you're looking for. No private CRM exports or confidential business documents are needed at this stage.</p>
 <form id="contact-form" action="mailto:hello@pipelineer.net" method="POST">
 <input class="form-trap" type="text" name="_gotcha" autocomplete="off" tabindex="-1" aria-hidden="true">
@@ -363,6 +372,21 @@ document.addEventListener('submit',function(e){if(e.target&&/formsubmit/.test(e.
     window.location.href = 'mailto:hello@pipelineer.net?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     status.textContent = 'Your email app should open with your message ready. Just press send. If it does not open, email us at hello@pipelineer.net.';
     status.dataset.state = 'success';
+  });
+})();
+</script>
+<script>
+(function(){
+  const f=document.getElementById('founder-form'), st=document.getElementById('founder-status');
+  if(!f||!st) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); if(!f.reportValidity()) return;
+    const v=n=>(f.elements[n]&&f.elements[n].value||'').trim();
+    const body='Name: '+v('name')+'\nEmail: '+v('email');
+    try{fbq('track','Lead');}catch(_){}
+    try{gtag('event','generate_lead',{form:'founder'});}catch(_){}
+    window.location.href='mailto:hello@pipelineer.net?subject='+encodeURIComponent('Talk to the founder: '+v('name'))+'&body='+encodeURIComponent(body);
+    st.textContent='Your email app should open with your details ready. Just press send, and our founder will reach out to you.';
   });
 })();
 </script>
