@@ -293,49 +293,21 @@ document.addEventListener('submit',function(e){if(e.target&&/formsubmit/.test(e.
   <a href="mailto:hello@pipelineer.net"><span class="channel">Email</span><span class="footer-link">hello@pipelineer.net</span></a>
   <a href="https://ig.me/m/pipelineerb2b" target="_blank" rel="noopener noreferrer"><span class="channel">Instagram DM</span><span><span class="footer-link">@pipelineerb2b</span> <span aria-hidden="true">↗</span></span></a><a href="https://m.me/61597336852845" target="_blank" rel="noopener noreferrer"><span class="channel">Messenger</span><span><span class="footer-link">Pipelineer</span> <span aria-hidden="true">↗</span></span></a>
 </address></div>
-<div class="contact-form" id="founder">
-<form id="start-form">
-<input class="form-trap" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
-<div id="step1"><h3>Start my pilot.</h3>
-<div class="form-grid">
-<div class="form-field"><label for="f-name">Your name *</label><input type="text" id="f-name" name="name" autocomplete="name" required maxlength="120"></div>
-<div class="form-field"><label for="f-email">Work email *</label><input type="email" id="f-email" name="email" autocomplete="email" required maxlength="200"></div>
-<div class="form-field full"><label for="f-who">Who do you sell to? *</label><input type="text" id="f-who" name="who_you_sell_to" placeholder="e.g. small accounting firms in Texas" required maxlength="300"></div>
-</div>
-<button class="form-submit" id="start-button" type="submit">Start my pilot <span aria-hidden="true">↗</span></button>
-<p class="form-note" style="margin-top:10px;font-size:13px;opacity:.75">We reply by email.</p>
-</div>
-<p class="form-status" id="start-status" aria-live="polite" role="status"></p>
-</form></div></div>
+<div class="contact-form" id="founder"><h3>Start my pilot.</h3><p class="form-subtitle">We reply by email.</p><div id="hs-form"></div></div></div>
 <div class="contact-row"><span>© 2026 PIPELINEER</span><span>Independent · Remote-first</span></div>
 <details class="privacy"><summary>Privacy</summary><p>We use your details only to reply to your message. We never publish your message or add you to marketing emails. Do not include passwords or sensitive information.</p></details>
 </section>
 </main></div>
+<script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></script>
 <script>
-(function(){
-    const f=document.getElementById('start-form'), st=document.getElementById('start-status'), btn=document.getElementById('start-button');
-  if(!f) return;
-  ['f-name','f-email','f-who'].forEach(id=>{const el=document.getElementById(id); el&&el.addEventListener('focus',()=>{try{gtag('event','form_start');}catch(_){}},{once:true});});
   document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',()=>{try{gtag('event','cta_click');}catch(_){}}));
-  f.addEventListener('submit',async function(e){
-    e.preventDefault(); if(!f.reportValidity()||f.botcheck.checked) return;
-    btn.disabled=true; st.textContent='Sending…';
-    const data={_subject:'New pilot request: '+f.name.value,_template:'table',_captcha:'false',name:f.name.value,email:f.email.value,who_you_sell_to:f.who_you_sell_to.value};
-    const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),15000);
-    try{
-      const r=await fetch('https://formsubmit.co/ajax/7360e7c0d784fbefe3d492daee46379d',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ctrl.signal});
-      const j=await r.json(); clearTimeout(t);
-      if(j.success==='true'||j.success===true){
-        try{fbq('track','Lead');}catch(_){} try{gtag('event','generate_lead');}catch(_){}
-        document.getElementById('step1').style.display='none';
-        st.innerHTML='<b>Thank you, we got it.</b><br>Next step: our founder will email you a short questionnaire. The five days start when your answers arrive.';
-      } else { throw new Error('fail'); }
-    }catch(_){
-      btn.disabled=false;
-      st.innerHTML='Something went wrong. Please email us at <a href="mailto:hello@pipelineer.net">hello@pipelineer.net</a> or message us on Instagram or Messenger.';
-    }
+  hbspt.forms.create({
+    portalId: "52506228",
+    formId: "19feff8b-7fc0-451b-a353-4660af60255a",
+    region: "na1",
+    target: "#hs-form",
+    onFormSubmitted: function(){ try{fbq('track','Lead');}catch(_){} try{gtag('event','generate_lead');}catch(_){} }
   });
-})();
 </script>
 </body>
 </html>
