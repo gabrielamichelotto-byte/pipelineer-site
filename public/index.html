@@ -315,5 +315,9 @@ document.addEventListener('submit',function(e){if(e.target&&/formsubmit/.test(e.
     onFormSubmitted: function(){ try{fbq('track','Lead');}catch(_){} try{gtag('event','generate_lead');}catch(_){} }
   });
 </script>
+<style>.boss-chat{position:fixed;right:24px;bottom:24px;z-index:9999;display:inline-flex;align-items:center;gap:12px;padding:15px 20px;border:1px solid #332E2B;background:#332E2B;color:#F8F6F1;text-transform:uppercase;letter-spacing:.085em;font:500 10px 'DM Mono',monospace;box-shadow:0 8px 24px rgba(51,46,43,.18);cursor:pointer;text-decoration:none}.boss-chat .m{width:22px;height:22px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font:500 8px 'DM Mono',monospace}.boss-chat:hover{background:#1D1C1B}body:not(.hs-chat-open) #hubspot-messages-iframe-container{display:none!important}@media(max-width:600px){.boss-chat{right:14px;bottom:14px;padding:13px 16px}}</style>
+<a class="boss-chat" href="/#contact" id="bossChat" aria-label="Open chat"><span class="m">P</span>Talk to the boss</a>
+<script>window.hsConversationsSettings={loadImmediately:true};document.getElementById('bossChat').addEventListener('click',function(e){var w=window.HubSpotConversations&&window.HubSpotConversations.widget;if(!w)return;e.preventDefault();document.body.classList.add('hs-chat-open');w.open();});window.hsConversationsOnReady=[function(){window.HubSpotConversations.on('widgetClosed',function(){document.body.classList.remove('hs-chat-open');});}];</script>
+<script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/52506228.js"></script>
 </body>
 </html>
