@@ -52,18 +52,118 @@ src="https://www.facebook.com/tr?id=1728208615498787&ev=PageView&noscript=1"
 <script>
 document.addEventListener('submit',function(e){if(e.target&&/formsubmit/.test(e.target.action||'')){try{fbq('track','Lead');}catch(x){}try{gtag('event','generate_lead');}catch(x){}}},true);
 </script>
+<style>
+:root{--paper:#F8F6F1;--ivory:#F3F0EA;--line:#D9D2C9;--taupe:#9A8E84;--esp:#332E2B;--black:#1D1C1B;--accent:#B9876B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--esp);font:400 16px/1.5 'DM Sans',sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font:500 11px 'DM Mono',monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--taupe)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+nav b{font:600 13px 'DM Mono',monospace;letter-spacing:.2em}
+nav a{color:var(--esp);text-decoration:none;font-size:13px;margin-left:16px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;padding:32px 0 28px;align-items:start}
+h1{font:500 44px/1.08 'Playfair Display',serif;margin:10px 0 12px}
+h1 i{color:var(--taupe)}
+.sub{font-size:18px;max-width:30ch;margin-bottom:18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.btn{display:inline-block;padding:13px 18px;font:500 11px 'DM Mono',monospace;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;border:1px solid var(--esp)}
+.btn.p{background:var(--esp);color:var(--paper)}.btn.s{color:var(--esp)}
+.trust{display:flex;gap:16px;flex-wrap:wrap}
+.trust span{font:500 10.5px 'DM Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--taupe)}
+.card{background:#fff;border:1px solid var(--line);padding:18px 18px 14px}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.card h3{font:500 19px 'Playfair Display',serif}
+.row{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--ivory);font-size:14.5px}
+.row dt{font:500 10.5px 'DM Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--taupe);padding-top:2px}
+.row.msg dd{background:var(--ivory);padding:8px 10px;font-style:italic}
+.note{font-size:12px;color:var(--taupe);margin-top:8px}
+.strip{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:8px 0 28px}
+.price{border:1px solid var(--line);background:var(--ivory);padding:16px}
+.price.hl{background:var(--esp);color:var(--paper);border-color:var(--esp)}
+.price.hl .mono{color:#CAC3BA}
+.price b{display:block;font:500 30px 'Playfair Display',serif;margin:4px 0}
+.price p{font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps div{font-size:14.5px}.steps b{display:block;font:500 22px 'Playfair Display',serif;color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:26px 0}
+.two h4{font:500 20px 'Playfair Display',serif;margin:6px 0}
+.two p{font-size:14.5px}
+.more{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.more a{font-size:13px;color:var(--esp)}
+footer{background:var(--esp);color:var(--paper);padding:22px 0;margin-top:6px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--paper);font-size:14px;margin-right:16px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:20px;padding:22px 0}h1{font-size:34px}.strip{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.row{grid-template-columns:104px 1fr}nav a:not(.k){display:none}}
+</style><style>
+.contact{background:var(--esp);color:var(--paper);padding:30px 0 24px;margin-top:6px}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.contact a{color:var(--paper)}.contact .links a{display:block;font-size:15px;margin:6px 0}
+.contact .formbox{background:var(--paper);color:var(--esp);padding:18px}
+.contact .formbox h3{font:500 20px 'Playfair Display',serif;margin-bottom:4px}
+.contact .small{font-size:12px;color:#CAC3BA;margin-top:14px}
+.contact details{margin-top:8px;font-size:12px;color:#CAC3BA}
+body.hs-chat-open .boss-chat{display:none}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+</style>
 </head>
-<body><div class="site">
-<nav class="nav" aria-label="Main navigation"><a href="/" class="brand" aria-label="Pipelineer home"><span class="monogram">P</span><span class="brand-name">Pipelineer</span></a><div class="nav-links"><a href="/market-intelligence.html">Market intelligence</a><a href="/b2b-prospecting.html" aria-current="page">B2B prospecting</a><a href="/#about">About</a><a href="/#contact">Contact</a></div></nav>
-<main>
-<section class="hero"><div class="hero-grid"><div><p class="eyebrow">Pipelineer · B2B prospecting</p><h1>B2B prospecting with a reason.</h1><p class="sub">We find companies with a real reason to talk to you now, check each one by hand and show you where we found it.</p><div class="actions"><a class="action primary" href="/#contact">Tell us about your business</a><a class="action secondary" href="#deliverables">See what's included</a></div></div><aside class="aside"><h2>For businesses that want to</h2><ul><li>Reach the right decision-makers</li><li>Know why to reach out now</li><li>Stop guessing who to contact</li><li>Prospect more consistently</li></ul></aside></div></section>
-<section class="section" id="deliverables"><div class="section-layout"><p class="section-label">What you get</p><div><h2>A useful lead is more than a name and an email.</h2><p>For each prospect, we tell you what they do, who decides, why reach out now and where we found it. A business signal is a reason to look closer, not proof they will buy.</p><div class="cards"><article class="card"><h3>Verified prospects</h3><p>Companies and named decision-makers, checked by a person.</p></article><article class="card"><h3>A source for every fact</h3><p>Links and dates. What we could not confirm is marked, never guessed.</p></article><article class="card"><h3>A first message</h3><p>A suggested opening line built around each prospect's real situation.</p></article><article class="card"><h3>A clear handoff</h3><p>A short report or spreadsheet with the evidence and the next step for each prospect.</p></article></div></div></div></section>
-<section class="section" id="process"><div class="section-layout"><p class="section-label">How it works</p><div><h2>Four steps, five business days.</h2><div class="steps"><article class="step"><div class="step-label">Questionnaire</div><div><h3>You tell us who you want to reach.</h3><p>Your answers become the filters. The five days start when they arrive.</p></div></article><article class="step"><div class="step-label">Research</div><div><h3>We look for public signals.</h3><p>Across multiple channels, starting from what matters to your offer.</p></div></article><article class="step"><div class="step-label">Validate</div><div><h3>Every prospect is checked by a person.</h3><p>Role, timing and fit, with the source. Weak candidates are left out.</p></div></article><article class="step"><div class="step-label">Delivery</div><div><h3>A short market map and up to 5 prospects.</h3><p>Each with sources and a suggested first message.</p></div></article></div><div class="example"><h3>What one prospect could look like</h3><dl><dt>Company</dt><dd>A fictional B2B consultancy opens an office in a new market.</dd><dt>Signal</dt><dd>A dated company announcement about the expansion.</dd><dt>Check</dt><dd>Decision-maker, fit with your offer and a public contact route.</dd><dt>Next step</dt><dd>A specific opening line, or the prospect is removed.</dd></dl><p class="note">Fictional example. An expansion does not mean the company will buy.</p></div></div></div></section>
-<section class="section"><div class="section-layout"><p class="section-label">Questions</p><div><h2>Before we start.</h2><div class="faq"><details><summary>How is this different from a cold lead list?</summary><p>A cold list gives you names. We give you a reason to reach out. A cold list means hundreds of contacts, no idea who needs you, many outdated, and hours of sorting. With us you get a few businesses that need you right now, each checked by a person, with the owner's name, why it's a good moment, where we found it and a first message. One right client pays for the Sprint many times over.</p></details><details><summary>Do you provide direct emails?</summary><p>Only when publicly listed and verified. Otherwise we note the best public contact route.</p></details><details><summary>Do you contact prospects for us?</summary><p>No. You get the research and suggested first messages; you decide who to contact and when. We never access your accounts.</p></details><details><summary>How much does it cost?</summary><p>The 5-day Starter Sprint starts at US$150, with up to 5 qualified prospects. Above 5, we build a package billed by the hour, with a defined scope.</p></details><details><summary>Can you support us on an ongoing basis?</summary><p>Yes, in a custom plan: weekly or biweekly lists of validated prospects, in 3 or 6-month plans. We shape it with you after the Starter Sprint.</p></details></div><div class="related"><h3>Not sure which market to target?</h3><p>Market intelligence shows who buys what you sell and where the openings are.</p><a href="/market-intelligence.html">Explore market intelligence →</a></div></div></div></section>
-<section class="contact" id="contact"><div><h2>Start my Starter Sprint.</h2><p>Tell us who you sell to. Our founder will reply by email with the short questionnaire.</p><div class="actions"><a class="action primary" href="/#contact">Send an inquiry</a></div></div><address class="channels"><a href="mailto:hello@pipelineer.net"><small>Email</small>hello@pipelineer.net</a><a href="https://ig.me/m/pipelineerb2b" target="_blank" rel="noopener noreferrer"><small>Instagram DM</small>@pipelineerb2b</a><a href="https://m.me/61597336852845" target="_blank" rel="noopener noreferrer"><small>Messenger</small>Pipelineer</a></address></section>
-</main><footer class="footer"><span>© <span class="yr">2026</span><script>document.querySelectorAll(".yr").forEach(e=>e.textContent=new Date().getFullYear())</script> Pipelineer</span><div class="footlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/#contact">Contact</a></div></footer>
-</div><style>.boss-chat{position:fixed;right:24px;bottom:24px;z-index:9999;display:inline-flex;align-items:center;gap:12px;padding:15px 20px;border:1px solid #332E2B;background:#332E2B;color:#F8F6F1;text-transform:uppercase;letter-spacing:.085em;font:500 10px 'DM Mono',monospace;box-shadow:0 8px 24px rgba(51,46,43,.18);cursor:pointer;text-decoration:none}.boss-chat .m{width:22px;height:22px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font:500 8px 'DM Mono',monospace}.boss-chat:hover{background:#1D1C1B}body:not(.hs-chat-open) #hubspot-messages-iframe-container{display:none!important}@media(max-width:600px){.boss-chat{right:14px;bottom:14px;padding:13px 16px}}</style>
+<body><div class="wrap">
+<nav><b>PIPELINEER</b><div><a href="/">Home</a><a href="/b2b-prospecting.html">B2B prospecting</a><a href="/market-intelligence.html">Market research</a><a class="k" href="#contact">Contact</a></div></nav>
+<section class="hero">
+<div>
+<p class="mono">Pipelineer · B2B prospecting</p>
+<h1>Prospecting with <i>a reason to call.</i></h1>
+<p class="sub">Companies with a real reason to talk to you now, each one checked by hand, with who decides.</p>
+<div class="btns"><a class="btn p js-chat" href="#contact" data-ev="hero_chat">Talk to the founder ↗</a><a class="btn s" href="#faq">Questions</a></div>
+<div class="trust"><span>Checked by hand</span><span>Source for every lead</span><span>Not a fit? We swap up to 2 in 7 days</span></div>
+</div>
+<div class="card" id="sample">
+<div class="top"><h3>What you get, for each business</h3><span class="mono">Example</span></div>
+<dl>
+<div class="row"><dt>The business</dt><dd>A family-owned restaurant group opening its third location in Tampa</dd></div>
+<div class="row"><dt>Who to talk to</dt><dd>Maria, the owner</dd></div>
+<div class="row"><dt>Why now</dt><dd>A new location means new payroll and new books, right now</dd></div>
+<div class="row"><dt>Where we found it</dt><dd>Local news, last week (link included)</dd></div>
+<div class="row msg"><dt>First message</dt><dd>“Hi Maria, congrats on the new Tampa location! A third spot usually means a lot more bookkeeping. Happy to take that off your plate if it helps.”</dd></div>
+</dl>
+<p class="note">Example for illustration. Real lists come with real names and sources.</p>
+</div>
+
+</section>
+<section class="strip">
+<div class="price"><span class="mono">Mini</span><b>US$75</b><p>4 validated leads, ready in 5 business days.</p></div>
+<div class="price hl"><span class="mono">Sprint</span><b>US$100</b><p>8 validated leads, ready in 5 business days.</p></div>
+</section>
+<section class="two" id="faq">
+<div><p class="mono">Questions</p><h4>Is this a cold lead list?</h4><p>No. A list gives you hundreds of names. We give you a few businesses that need you right now, each one checked, with why and a first message.</p>
+<h4 style="margin-top:14px">Do you contact prospects for us?</h4><p>No. You get the research and the first message. You decide who to contact and when. We never access your accounts.</p></div>
+<div><p class="mono">&nbsp;</p><h4>Do you provide emails?</h4><p>Only when they are public and checked. Otherwise we tell you the best public way to reach them.</p>
+<h4 style="margin-top:14px">Not sure who to target?</h4><p>Start with <a href="/market-intelligence.html" style="color:inherit">market research</a>: who buys what you sell and where the openings are.</p></div>
+</section>
+</div>
+<section class="contact" id="contact"><div class="wrap">
+<div><p class="mono" style="color:#CAC3BA">Talk to the founder</p><p style="font:500 22px 'Playfair Display',serif;margin:6px 0 10px">Tell us who you sell to. I reply by email.</p>
+<div class="links"><a href="mailto:hello@pipelineer.net">hello@pipelineer.net</a><a href="https://ig.me/m/pipelineerb2b" target="_blank" rel="noopener">Instagram DM · @pipelineerb2b ↗</a><a href="https://m.me/61597336852845" target="_blank" rel="noopener">Messenger ↗</a></div>
+<p class="small">© <span class="yr">2026</span> Pipelineer · Independent · Remote-first</p>
+<details><summary>Privacy</summary><p>We use your details only to reply. No marketing emails.</p></details></div>
+<div class="formbox"><h3>Start here.</h3><div id="hs-form"></div></div>
+</div></section>
+
+<script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></script>
+<script>
+  document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',()=>{try{gtag('event','cta_click');}catch(_){}}));
+  hbspt.forms.create({
+    portalId: "52506228",
+    formId: "19feff8b-7fc0-451b-a353-4660af60255a",
+    region: "na1",
+    target: "#hs-form",
+    onFormSubmitted: function(){ try{fbq('track','Lead');}catch(_){} try{gtag('event','generate_lead');}catch(_){} }
+  });
+</script>
+<style>.boss-chat{position:fixed;right:24px;bottom:24px;z-index:9999;display:inline-flex;align-items:center;gap:12px;padding:15px 20px;border:1px solid #332E2B;background:#332E2B;color:#F8F6F1;text-transform:uppercase;letter-spacing:.085em;font:500 10px 'DM Mono',monospace;box-shadow:0 8px 24px rgba(51,46,43,.18);cursor:pointer;text-decoration:none}.boss-chat .m{width:22px;height:22px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font:500 8px 'DM Mono',monospace}.boss-chat:hover{background:#1D1C1B}body:not(.hs-chat-open) #hubspot-messages-iframe-container{display:none!important}@media(max-width:600px){.boss-chat{right:14px;bottom:14px;padding:13px 16px}}</style>
 <a class="boss-chat" href="/#contact" id="bossChat" aria-label="Open chat"><span class="m">P</span>Talk to the founder</a>
 <script>window.hsConversationsSettings={loadImmediately:true};document.getElementById('bossChat').addEventListener('click',function(e){var w=window.HubSpotConversations&&window.HubSpotConversations.widget;if(!w)return;e.preventDefault();document.body.classList.add('hs-chat-open');w.open();});window.hsConversationsOnReady=[function(){window.HubSpotConversations.on('widgetClosed',function(){document.body.classList.remove('hs-chat-open');});}];</script>
 <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/52506228.js"></script>
-</body></html>
+<style>.hl .first,.hl .last{font-size:clamp(38px,5.6vw,78px)!important;letter-spacing:-.04em;line-height:1.02}.hl .last{margin-left:0!important;margin-top:8px}.proof p{font:400 15px/1.5 'DM Sans',sans-serif;letter-spacing:0;text-transform:none;margin:0;max-width:280px}.proof strong{font-weight:600}.proof span{font:500 10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#655D57}</style>
+<script>document.querySelectorAll(".js-chat").forEach(function(a){a.addEventListener("click",function(e){var w=window.HubSpotConversations&&window.HubSpotConversations.widget;if(!w)return;e.preventDefault();document.body.classList.add("hs-chat-open");w.open();});});document.addEventListener("click",function(e){var t=e.target.closest("[data-ev],#bossChat");if(!t)return;try{gtag("event",t.id==="bossChat"?"float_chat":t.dataset.ev);}catch(_){}});</script>
+</body>
+</html>
